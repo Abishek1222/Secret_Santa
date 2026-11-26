@@ -105,7 +105,10 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('DB error creating event:', error);
-      return NextResponse.json({ error: 'Failed to create event' }, { status: 500 });
+      return NextResponse.json(
+        { error: `Failed to create event: ${error.message}` },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ id, organizerToken }, { status: 201 });

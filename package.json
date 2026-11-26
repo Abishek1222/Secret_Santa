@@ -10,7 +10,7 @@
     "test:draw": "node scripts/test-draw.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.4",
+    "@supabase/supabase-js": "^2.119.2",
     "next": "^15.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
