@@ -191,42 +191,66 @@ body {
 .bubble-container {
   position: relative;
   width: 100%;
-  min-height: 320px;
-  background: rgba(15, 81, 50, 0.3);
+  min-height: 240px;
+  padding: 20px 14px;
+  background: linear-gradient(160deg, rgba(10, 61, 31, 0.85) 0%, rgba(15, 81, 50, 0.78) 60%, rgba(107, 26, 32, 0.55) 100%);
   border-radius: 20px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(245, 197, 66, 0.45);
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
 }
 
 .bubble {
-  position: absolute;
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
+  min-width: 92px;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 12px 18px;
+  border-radius: 9999px;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
   text-align: center;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   word-break: break-word;
-  padding: 8px;
   box-sizing: border-box;
   user-select: none;
   animation: bob ease-in-out infinite;
 }
 
-.bubble-free {
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: 0 4px 16px rgba(245, 197, 66, 0.5);
+.bubble-free-red {
+  background: linear-gradient(145deg, #c93442, #9e1f2b);
+  color: #fff8ec;
+  border: 2px solid rgba(245, 197, 66, 0.7);
+  box-shadow: 0 6px 18px rgba(176, 42, 55, 0.45);
+}
+
+.bubble-free-green {
+  background: linear-gradient(145deg, #166b43, #0c4228);
+  color: #fff8ec;
+  border: 2px solid rgba(245, 197, 66, 0.7);
+  box-shadow: 0 6px 18px rgba(15, 81, 50, 0.45);
+}
+
+.bubble-free-gold {
+  background: linear-gradient(145deg, #ffd45c, #e5b22c);
+  color: #2b2b2b;
+  border: 2px solid #fff8ec;
+  box-shadow: 0 6px 18px rgba(245, 197, 66, 0.5);
 }
 
 .bubble-free:hover {
-  transform: scale(1.1);
-  box-shadow: 0 8px 24px rgba(245, 197, 66, 0.7);
+  transform: scale(1.07);
+  box-shadow: 0 8px 24px rgba(245, 197, 66, 0.65);
 }
 
 .bubble-free:active {
@@ -234,15 +258,16 @@ body {
 }
 
 .bubble-taken {
-  background: rgba(100, 100, 100, 0.5);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(60, 60, 60, 0.55);
+  color: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.15);
   cursor: not-allowed;
   box-shadow: none;
 }
 
 @keyframes bob {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

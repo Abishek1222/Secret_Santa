@@ -38,6 +38,7 @@ export default function JoinPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [confirmingName, setConfirmingName] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [showBurst, setShowBurst] = useState(false);
   const [bubblePositions, setBubblePositions] = useState<BubblePos[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -255,37 +256,75 @@ export default function JoinPage() {
               </div>
             )}
 
+            {/* Search bar */}
+            <div className="mb-4">
+              <label htmlFor="name-search" className="sr-only">
+                Search your name
+              </label>
+              <input
+                id="name-search"
+                type="search"
+                className="input"
+                placeholder="🔍 Search your name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search your name"
+              />
+            </div>
+
             {/* Bubble container */}
             <div
               ref={containerRef}
-              className="bubble-container mb-4"
-              style={{ minHeight: Math.max(320, event.members.length * 40) + 'px' }}
+              className="bubble-container mb-2"
             >
-              {event.members.map((name, i) => {
-                const isTaken = claimedNames.includes(name);
-                const pos = bubblePositions[i] || { x: 10 + (i * 15) % 70, y: 10 + (i * 20) % 70, animDuration: 3, animDelay: 0 };
+              {(() => {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = event.members
+                  .map((name, i) => ({ name, originalIndex: i }))
+                  .filter(({ name }) => !q || name.toLowerCase().includes(q));
 
-                return (
-                  <button
-                    key={name}
-                    className={`bubble ${isTaken ? 'bubble-taken' : 'bubble-free'}`}
-                    style={{
-                      left: `${pos.x}%`,
-                      top: `${pos.y}%`,
-                      animationDuration: `${pos.animDuration}s`,
-                      animationDelay: `${pos.animDelay}s`,
-                    }}
-                    onClick={() => {
-                      if (!isTaken && !loading) setConfirmingName(name);
-                    }}
-                    disabled={isTaken || loading}
-                    aria-label={isTaken ? `${name} - taken` : `Pick ${name}`}
-                    title={isTaken ? '🔒 Taken' : name}
-                  >
-                    {isTaken ? '🔒' : name}
-                  </button>
-                );
-              })}
+                if (filtered.length === 0) {
+                  return (
+                    <div className="text-center text-white/85 py-6">
+                      <p className="text-sm mb-3">No name matching &ldquo;{searchQuery}&rdquo; ❄️</p>
+                      <button
+                        type="button"
+                        className="btn btn-gold text-sm px-4 py-2"
+                        onClick={() => setSearchQuery('')}
+                      >
+                        Show all names
+                      </button>
+                    </div>
+                  );
+                }
+
+                const colorClasses = ['bubble-free-red', 'bubble-free-gold', 'bubble-free-green'];
+
+                return filtered.map(({ name, originalIndex }) => {
+                  const isTaken = claimedNames.includes(name);
+                  const pos = bubblePositions[originalIndex] || { animDuration: 3, animDelay: 0 };
+                  const colorCls = colorClasses[originalIndex % colorClasses.length];
+
+                  return (
+                    <button
+                      key={name}
+                      className={`bubble ${isTaken ? 'bubble-taken' : `bubble-free ${colorCls}`}`}
+                      style={{
+                        animationDuration: `${pos.animDuration}s`,
+                        animationDelay: `${pos.animDelay}s`,
+                      }}
+                      onClick={() => {
+                        if (!isTaken && !loading) setConfirmingName(name);
+                      }}
+                      disabled={isTaken || loading}
+                      aria-label={isTaken ? `${name} - taken` : `Pick ${name}`}
+                      title={isTaken ? `🔒 ${name} (Taken)` : name}
+                    >
+                      {isTaken ? `🔒 ${name}` : name}
+                    </button>
+                  );
+                });
+              })()}
             </div>
           </div>
         )}
